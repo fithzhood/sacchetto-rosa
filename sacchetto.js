@@ -1409,7 +1409,15 @@ let mazzo = [], nonViste = [], caricando = false, gettoneCarico = 0;
 let tempoNuovo = 0, gifTimer = null;
 const IMMAGINE_RE = /\.(gif|webp|png|jpe?g|avif)$/i;
 const TIPI = { gif: 'image/gif', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', avif: 'image/avif' };
-const RACCOLTA_T = { prob: 0.12, valori: [1, 1, 2, 2, 3, 4, 5] };
+// rarità proporzionale al valore: la clessidra da v secondi pesa 1/v
+// (su 100 clessidre: 44 da 1, 22 da 2, 15 da 3, 11 da 4, 9 da 5)
+const RACCOLTA_T = { prob: 0.06, valori: [1, 2, 3, 4, 5] };
+function valoreClessidra() {
+  const tot = RACCOLTA_T.valori.reduce((t, v) => t + 1 / v, 0);
+  let r = Math.random() * tot;
+  for (const v of RACCOLTA_T.valori) { r -= 1 / v; if (r < 0) return v; }
+  return RACCOLTA_T.valori[0];
+}
 
 const attesaMs = ms => new Promise(r => setTimeout(r, ms));
 function avvisa(msg) {
@@ -1521,7 +1529,7 @@ function forseClessidra(P) {
   if (Math.random() >= RACCOLTA_T.prob * (ha('sabbia') ? 1.6 : 1)) return;
   const libere = caselleLibere();
   if (!libere.length) return;
-  const valore = aCaso(RACCOLTA_T.valori) + (ha('sabbia') ? 1 : 0);
+  const valore = valoreClessidra() + (ha('sabbia') ? 1 : 0);
   P.raccolte.push({ id: S.prossimoId++, tipo: 'tempo', i: aCaso(libere), valore, vita: vitaRaccolte() });
 }
 
