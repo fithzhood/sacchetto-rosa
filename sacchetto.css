@@ -601,7 +601,7 @@ h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: .01em; }
 /*[via]*/
 /* il tempo: rosa, clessidre che si rovesciano, gif a tutto schermo */
 :root { --tempo: #FF8AD0; }
-.sigillo.rosa { background: var(--tempo); }
+.sigillo.rosa { background: var(--tempo); box-shadow: 0 0 0 2px #3A1430; }
 .ris-tempo { display: inline-flex; align-items: center; gap: 6px; min-width: 4ch; color: var(--tempo); }
 .ris-tempo[hidden] { display: none; }
 .clessidra-ico {
@@ -644,6 +644,23 @@ h1 { font-size: 2.6rem; font-weight: 800; letter-spacing: .01em; }
   background: #2B2F37; color: var(--testo); border-radius: 10px; padding: 8px 14px; font-size: .86rem;
 }
 .t-avviso[hidden] { display: none; }
+body.uovo {
+  --fondo: #1A1222; --feltro: #2A1E36; --vuota: #362745;
+  --testo: #F3E9F7; --smorzato: #A894B5; --blu: #D27BEA;
+}
+body.uovo .v2 { background: #CDB8E6; }
+body.uovo .v4 { background: #B596E0; }
+body.uovo .v8 { background: #E9A8D8; }
+body.uovo .v16 { background: #F283C4; }
+body.uovo .v32 { background: #D85CAA; }
+body.uovo .v64 { background: #A63F9F; }
+body.uovo .v128 { background: #7B2F92; }
+body.uovo .vgrande { background: #4F2A7D; }
+body.uovo .jolly { background: repeating-linear-gradient(135deg, #E9A8D8 0 10px, #B596E0 10px 20px); }
+body.uovo .premio.scelto { background: #3A2350; }
+body.uovo .merce.amuleto { background: #33213F; }
+body.uovo .merce.speciale { background: #2A2340; }
+body.uovo .primario.secondario, body.uovo .scarta, body.uovo .rinnova { box-shadow: inset 0 0 0 2px #4E3A5E; }
 @media (prefers-reduced-motion: reduce) {
   .raccolta.tempo .disco, .raccolta.tempo .disco::after { animation: none; }
 }

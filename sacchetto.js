@@ -776,6 +776,7 @@ let lato = 70, spazio = 8;
 const CASELLE = [];
 
 function mostra(quale) {
+  temaSegreto(); /*[riga]*/
   for (const id of ['titolo', 'bivio', 'gioco']) $(id).hidden = id !== quale;
   if (quale === 'bivio') disegnaBivio();
   if (quale === 'gioco') {
@@ -1445,6 +1446,7 @@ async function carica_gif(files) {
   caricando = true;
   uovoCaricato = true;
   if (S) { S.uovo = true; salva(); if (S.fase === 'gioco') aggiornaHud(); }
+  temaSegreto();
   const coda = sciolte.map(f => ({ nome: f.name, blob: f }));
   for (const z of zips) {
     try {
@@ -1455,7 +1457,7 @@ async function carica_gif(files) {
     } catch (err) { avvisa('Archivio illeggibile'); }
   }
   if (!coda.length) { caricando = false; barra(0, 0); avvisa('Nessuna immagine nell\'archivio'); return; }
-  avvisa(`${coda.length} immagini: si caricano mentre giochi`);
+  avvisa(coda.length === 1 ? "Un'immagine: si carica mentre giochi" : `${coda.length} immagini: si caricano mentre giochi`);
   for (let i = 0; i < coda.length; i++) {
     if (gettone !== gettoneCarico) return;
     let blob = coda[i].blob;
@@ -1472,6 +1474,13 @@ async function carica_gif(files) {
   }
   caricando = false;
   barra(0, 0);
+}
+
+// ---- tinte viola e rosa finche' il segreto e' acceso
+function temaSegreto() {
+  const acceso = uovoCaricato || !!(S && S.uovo);
+  document.body.classList.toggle('uovo', acceso);
+  document.querySelector('meta[name="theme-color"]').content = acceso ? '#1A1222' : '#15171B';
 }
 
 // ---- contatore
