@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store">
+<meta name="theme-color" content="#15171B">
+<title>Sacchetto</title>
+<link rel="stylesheet" href="sacchetto.css?v=14">
+</head>
+<body>
+
+<section id="titolo" class="schermo">
+  <div class="titolo-blocco">
+    <h1>Sacchetto</h1>
+    <div class="titolo-tessere" aria-hidden="true">
+      <span class="t v2">2</span><span class="t v4">4</span><span class="t v8">8</span><span class="t pietra"></span>
+    </div>
+    <p class="istruzione">Scorri sulla plancia per spostare le tessere.<br>Le tessere nuove escono dal tuo sacchetto.</p>
+  </div>
+  <div class="titolo-bottoni">
+    <button id="b-continua" class="primario" hidden>Continua la partita</button>
+    <button id="b-nuova" class="primario">Nuova partita</button>
+  </div>
+  <div class="versione" id="versione"></div>
+</section>
+
+<section id="bivio" class="schermo" hidden>
+  <header class="bivio-testa">
+    <div>
+      <div class="tappa-sopra" id="tappa-sopra">Piano 1 di 30</div>
+      <h2 id="tappa-titolo">Prossimo piano</h2>
+    </div>
+    <div id="bivio-risorse" class="risorse-mini" hidden></div>
+  </header>
+  <div class="bivio-corpo" id="bivio-corpo">
+
+    <div id="tappa-premio" class="tappa" hidden>
+      <p class="guida">Scegline una: entra nel sacchetto senza spendere niente.</p>
+      <p id="premio-salto" class="salto" hidden></p>
+      <div id="scelta-carte" class="premi"></div>
+      <div id="premio-dettaglio" class="premio-dettaglio"></div>
+      <h3>Il tuo sacchetto, con la tessera scelta</h3>
+      <div id="premio-sacchetto" class="sacchetto-riga"></div>
+    </div>
+
+    <div id="tappa-mercato" class="tappa" hidden>
+      <h3 id="h-m-speciali">Mosse speciali</h3>
+      <div id="m-speciali" class="negozio"></div>
+      <h3 id="h-m-amuleti">Amuleti</h3>
+      <div id="m-amuleti" class="negozio"></div>
+      <h3 id="h-m-sacchetto">Per il sacchetto</h3>
+      <div id="m-sacchetto" class="negozio"></div>
+      <button id="b-rinnova" class="rinnova"></button>
+      <h3 id="h-possedute" hidden></h3>
+      <div id="possedute" class="possedute"></div>
+    </div>
+
+    <div id="tappa-piano" class="tappa" hidden>
+      <div id="obiettivo" class="obiettivo"></div>
+      <div id="boss-scheda" class="boss-scheda" hidden></div>
+      <h3>Il tuo sacchetto</h3>
+      <div id="bivio-sacchetto" class="sacchetto-riga"></div>
+      <h3 id="h-dotazione" hidden>Mosse speciali e amuleti</h3>
+      <div id="dotazione" class="dotazione"></div>
+    </div>
+
+  </div>
+  <footer class="bivio-piede">
+    <button id="b-secondario" class="primario secondario" hidden></button>
+    <button id="b-avanti" class="primario"></button>
+  </footer>
+  <div id="sigillatura" class="esito" hidden>
+    <div class="esito-scheda">
+      <h2 id="sig-titolo"></h2>
+      <p id="sig-testo"></p>
+      <div id="sig-opzioni" class="sig-opzioni"></div>
+      <button id="sig-annulla" class="primario secondario">Annulla</button>
+    </div>
+  </div>
+</section>
+
+<section id="gioco" class="schermo" hidden>
+  <header class="hud">
+    <div class="hud-piano" id="hud-piano">1/8</div>
+    <div class="hud-obiettivo">
+      <div class="hud-ob-testo" id="hud-ob-testo"></div>
+      <div class="barra"><div class="barra-pieno" id="hud-barra"></div></div>
+    </div>
+    <div class="hud-mosse"><span id="hud-mosse">50</span><small>mosse</small></div>
+  </header>
+  <div id="hud-boss" class="hud-boss" hidden></div>
+  <div class="risorse">
+    <div class="ris-moneta" id="ris-monete"><i class="moneta-ico"></i><span id="monete-num">0</span></div>
+    <div class="ris-tempo" id="ris-tempo" hidden><i class="clessidra-ico"></i><span id="tempo-num">0</span></div><!--[riga]-->
+    <div class="ris-energia" id="ris-energia">
+      <div class="energia-barra"><div class="energia-pieno" id="energia-pieno"></div><div class="tacche" id="tacche"></div></div>
+      <span id="energia-num">0</span>
+    </div>
+  </div>
+  <div id="amuleti" class="amuleti" hidden></div>
+  <div class="plancia-area" id="plancia-area">
+    <div class="plancia" id="plancia"></div>
+  </div>
+  <div class="speciali" id="speciali"></div>
+  <footer class="sacchetto-hud">
+    <div class="sacchetto-etichetta" id="sacchetto-etichetta">Nel sacchetto</div>
+    <div id="gioco-sacchetto" class="sacchetto-riga"></div>
+  </footer>
+  <div id="esito" class="esito" hidden>
+    <div class="esito-scheda">
+      <h2 id="esito-titolo"></h2>
+      <p id="esito-testo"></p>
+      <button id="esito-bottone" class="primario"></button>
+    </div>
+  </div>
+</section>
+
+<!--[via]-->
+<input type="file" id="t-file" accept=".zip,application/zip,image/gif,image/*" multiple hidden>
+<div id="t-schermo" class="t-schermo" hidden><img id="t-img" alt=""></div>
+<div id="t-barra" class="t-barra" hidden><div id="t-barra-pieno"></div></div>
+<div id="t-avviso" class="t-avviso" hidden></div>
+<script src="jszip.min.js?v=1"></script>
+<!--[fine]-->
+<script src="sacchetto.js?v=14"></script>
+</body>
+</html>
